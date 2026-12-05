@@ -44,6 +44,12 @@ public class SecurityConfig {
     @Value("${jwt.secreto}")
     private String secreto;
 
+    
+    // Dominios desde los que el navegador puede llamar a la API: Angular en la PC (4200),
+    // Codespaces y Render. Se puede cambiar con la variable de entorno CORS_ORIGENES
+    @Value("${CORS_ORIGENES:http://localhost:4200,https://*.app.github.dev,https://*.onrender.com}")
+    private String[] origenesPermitidos;
+
     @Bean
     public SecurityFilterChain filtroDeSeguridad(HttpSecurity http) throws Exception {
         http
@@ -165,7 +171,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200"));
+        config.setAllowedOriginPatterns(List.of(origenesPermitidos));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
 
