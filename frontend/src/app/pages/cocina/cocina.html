@@ -1,0 +1,58 @@
+<div class="contenedor pagina">
+  <div class="cabecera-panel">
+    <div>
+      <h1>Cocina</h1>
+      <p class="nota">
+        Hamburguesas, sándwiches y piqueos por preparar.
+        @if (actualizado()) { Actualizado a las {{ actualizado() }}. } Se actualiza solo cada 15 segundos.
+      </p>
+    </div>
+    <div class="botones-panel">
+      <button type="button" class="boton secundario" [class.sonido-activo]="sonido.activo()" (click)="sonido.alternar()"
+        [attr.aria-pressed]="sonido.activo()">
+        {{ sonido.activo() ? '🔔 Sonido activado' : '🔕 Activar sonido' }}
+      </button>
+      <button type="button" class="boton secundario" (click)="cargar()" [disabled]="cargando()">
+        {{ cargando() ? 'Cargando…' : 'Recargar' }}
+      </button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="alerta" role="alert">{{ error() }}</p>
+  }
+
+  <div class="comandas">
+    @for (p of pedidos(); track p.id) {
+      <article class="comanda" [class.nueva]="nuevos().has(p.id)">
+        <header>
+          <strong class="codigo">{{ p.codigoSeguimiento }}</strong>
+          <span class="destino" [class.delivery]="p.tipoEntrega === 'DELIVERY'">{{ destino(p) }}</span>
+        </header>
+        <p class="hora">
+          @if (p.horaSolicitada) { Para las {{ horaCorta(p.horaSolicitada) }} } @else { Entró {{ horaDe(p.creadoEn) }} }
+          · {{ p.nombreCliente }}
+        </p>
+
+        <ul class="platos">
+          @for (d of deCocina(p); track d.id) {
+            <li>
+              <strong><span class="cantidad">{{ d.cantidad }}</span> {{ d.nombreProducto }}</strong>
+              @if (d.opciones) { <span>{{ d.opciones }}</span> }
+              @if (d.toppings) { <span>{{ d.toppings }}</span> }
+            </li>
+          }
+        </ul>
+        @if (otrosProductos(p) > 0) {
+          <p class="otros">+ {{ otrosProductos(p) }} producto(s) de heladería que sirve atención</p>
+        }
+
+        <button type="button" class="boton mostaza listo" [disabled]="ocupado() === p.id" (click)="listo(p)">
+          {{ ocupado() === p.id ? 'Guardando…' : 'Listo' }}
+        </button>
+      </article>
+    } @empty {
+      <p class="vacio">No hay nada por preparar. Los pedidos aparecen aquí cuando atención los acepta.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,135 @@
+.pagina {
+  width: min(100% - 2 * var(--margen), 1440px);
+  padding-top: 32px;
+}
+
+.cabecera-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+}
+
+.botones-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .sonido-activo {
+    background: var(--petroleo-claro);
+  }
+}
+
+.nota {
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+
+.alerta {
+  margin-bottom: 16px;
+}
+
+// Comandas grandes para leer de lejos y tocar con la mano ocupada
+.comandas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.comanda {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radio-m);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+
+  &.nueva {
+    box-shadow: 0 0 0 4px var(--mostaza), var(--sombra);
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.codigo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+}
+
+.destino {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--petroleo-claro);
+  color: var(--petroleo-hondo);
+  font-weight: 700;
+
+  &.delivery {
+    background: var(--mostaza-claro);
+    color: #5c4500;
+  }
+}
+
+.hora {
+  color: var(--tinta-suave);
+}
+
+.platos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+  border-block: 1px dashed var(--linea);
+
+  li {
+    display: grid;
+    gap: 2px;
+  }
+
+  strong {
+    font-size: 1.2rem;
+  }
+
+  span {
+    color: var(--tinta-suave);
+  }
+}
+
+.cantidad {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  margin-right: 6px;
+  border-radius: 8px;
+  background: var(--petroleo-hondo);
+  color: var(--blanco);
+  font-family: var(--fuente-titulo);
+}
+
+.otros {
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+.listo {
+  min-height: 56px;
+  font-size: 1.2rem;
+}
+
+.vacio {
+  color: var(--tinta-suave);
+}

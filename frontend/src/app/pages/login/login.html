@@ -1,0 +1,40 @@
+<div class="contenedor pagina">
+  <form class="tarjeta" [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+    <img src="img/logo-dolce-gelato.png" alt="Dolce Gelato" class="logo" width="170" height="40" />
+    <h1>Ingresa a tu cuenta</h1>
+    <p class="bajada">Clientes: con tu celular. Personal del local: con tu usuario.</p>
+
+    @if (expirada()) {
+      <p class="alerta info">Tu sesión terminó. Vuelve a ingresar.</p>
+    }
+
+    <div class="campo">
+      <label for="usuario">Celular o usuario</label>
+      <input id="usuario" formControlName="username" autocomplete="username" />
+      @if (form.controls.username.invalid && form.controls.username.touched) {
+        <span class="error-campo">Escribe tu celular o usuario.</span>
+      }
+    </div>
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" formControlName="password" autocomplete="current-password" />
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+        <span class="error-campo">Escribe tu contraseña.</span>
+      }
+    </div>
+
+    @if (mensaje()) {
+      <p class="alerta" role="alert">{{ mensaje() }}</p>
+    }
+
+    <button type="submit" class="boton ancho" [disabled]="ingresando()">
+      {{ ingresando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+
+    <p class="cambio">
+      ¿Aún no tienes cuenta?
+      <a routerLink="/registro" [queryParams]="volver() ? { volver: volver() } : {}">Regístrate</a>
+      para ver tus pedidos y pedir más rápido. También puedes pedir sin cuenta.
+    </p>
+  </form>
+</div>
